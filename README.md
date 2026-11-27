@@ -21,6 +21,20 @@ It uses **Pythagorean numerology**: each letter gets a value from 1 to 9, and nu
 |---|---|---|---|---|---|---|---|---|
 | A J S | B K T | C L U | D M V | E N W | F O X | G P Y | H Q Z | I R |
 
+### Indian / Vedic numerology
+
+Choose **Indian / Vedic (Chaldean)** in the form to get:
+
+- **Moolank** (Psychic number): from your day of birth
+- **Bhagyank** (Destiny number): from your full date of birth
+- **Namank** (Name number): from the Chaldean letter values of your name, plus whether it is in harmony with your other numbers
+
+Each number shows its ruling planet, lucky day and colours.
+
+| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|
+| A I J Q Y | B K R | C G L S | D M T | E H N X | U V W | O Z | F P |
+
 ## Run it
 
 It's a single file, `index.html`, with no installs needed. Open it in any browser.
@@ -35,6 +49,7 @@ It's a single file, `index.html`, with no installs needed. Open it in any browse
 
 - Arabic names using the Abjad system
 - Compatibility between two people
+- Cheiro compound-number meanings (10–52) for Indian mode
 - Personal month and day numbers
 - Share your results as an image
 - Arabic language version of the site

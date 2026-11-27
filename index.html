@@ -48,12 +48,15 @@
     padding: 28px; display: grid; gap: 18px;
   }
   label { display: block; font-size: 0.85rem; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; font-family: system-ui, sans-serif; }
-  input {
+  input, select {
     width: 100%; padding: 13px 14px; font-size: 1.05rem; border-radius: 10px;
     border: 1px solid rgba(255,255,255,0.15); background: rgba(0,0,0,0.3); color: var(--text);
     font-family: inherit;
   }
-  input:focus { outline: none; border-color: var(--gold); }
+  input:focus, select:focus { outline: none; border-color: var(--gold); }
+  select option { background: var(--bg2); color: var(--text); }
+  .planet { display: inline-block; font-size: 0.8rem; padding: 3px 12px; border-radius: 99px; border: 1px solid var(--border); color: var(--gold-soft); margin: 2px 6px 2px 0; font-family: system-ui, sans-serif; }
+  .harmony { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: rgba(157,124,242,0.12); border-left: 3px solid var(--accent); font-size: 0.95rem; }
   input[type="date"] { color-scheme: dark; }
   .hint { font-size: 0.8rem; color: var(--muted); margin-top: 4px; font-family: system-ui, sans-serif; }
   button {
@@ -137,6 +140,14 @@
       <label for="dob">Date of birth</label>
       <input id="dob" type="date" required>
     </div>
+    <div>
+      <label for="system">Numerology system</label>
+      <select id="system">
+        <option value="western">Western (Pythagorean)</option>
+        <option value="indian">Indian / Vedic (Chaldean)</option>
+      </select>
+      <div class="hint">Indian numerology uses different letter values and links each number to a planet. Any name works with either system.</div>
+    </div>
     <div class="error" id="error"></div>
     <button type="submit">Reveal my numbers ✦</button>
   </form>
@@ -151,6 +162,13 @@
       <tr><td>A J S</td><td>B K T</td><td>C L U</td><td>D M V</td><td>E N W</td><td>F O X</td><td>G P Y</td><td>H Q Z</td><td>I R</td></tr>
     </table>
     <p><strong>Life Path</strong> comes from your birth date. <strong>Destiny</strong> comes from all the letters of your name, <strong>Soul Urge</strong> from its vowels, and <strong>Personality</strong> from its consonants. <strong>Personal Year</strong> combines your birthday with the current year.</p>
+    <h2 style="margin-top:24px">Indian / Vedic numerology</h2>
+    <p>Popular in India, this system uses the older <strong>Chaldean</strong> letter values. Letters only go up to 8, because 9 is considered sacred. Every number from 1 to 9 is ruled by one of the nine planets (Navagraha).</p>
+    <table>
+      <tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
+      <tr><td>A I J Q Y</td><td>B K R</td><td>C G L S</td><td>D M T</td><td>E H N X</td><td>U V W</td><td>O Z</td><td>F P</td></tr>
+    </table>
+    <p><strong>Moolank</strong> (Psychic number) comes from your day of birth. <strong>Bhagyank</strong> (Destiny number) comes from every digit of your full birth date. <strong>Namank</strong> (Name number) is the total of your name's letters. Many people in India adjust the spelling of their name so the Name number is in harmony with their Moolank and Bhagyank.</p>
   </section>
 
   <footer>Numerology is a tradition for reflection and fun, not a science. Enjoy it as a mirror, not a rulebook.</footer>
@@ -290,6 +308,121 @@ const SECTIONS = [
   { key: "birthday", name: "Birthday", what: "From the day you were born. A special gift or talent you carry to help you on your Life Path." }
 ];
 
+/* ---------- Indian / Vedic (Chaldean) numerology ---------- */
+const CHALDEAN = {};
+Object.entries({ 1: "AIJQY", 2: "BKR", 3: "CGLS", 4: "DMT", 5: "EHNX", 6: "UVW", 7: "OZ", 8: "FP" })
+  .forEach(([v, letters]) => letters.split("").forEach(ch => CHALDEAN[ch] = Number(v)));
+
+const INDIAN = {
+  1: { planet: "Sun (Surya)", title: "The Radiant Leader", day: "Sunday", colors: "Gold, orange, yellow",
+       text: "Ruled by the Sun, you are born to shine. You have natural authority, self-confidence and a strong sense of purpose. People look to you for direction, and you do best when you are in charge of your own path.",
+       strengths: ["Confident and dignified", "Ambitious and determined", "Generous and loyal", "Natural authority"],
+       growth: ["Ego and pride", "Dislike of being told what to do", "Impatience"] },
+  2: { planet: "Moon (Chandra)", title: "The Gentle Heart", day: "Monday", colors: "White, cream, silver",
+       text: "Ruled by the Moon, you are emotional, imaginative and deeply intuitive. You are caring and romantic, and you understand people's feelings without words. Like the Moon, your moods can change, but your kindness stays.",
+       strengths: ["Kind and sensitive", "Creative and imaginative", "Strong intuition", "Peace-loving"],
+       growth: ["Mood swings", "Over-thinking and worry", "Lack of self-confidence"] },
+  3: { planet: "Jupiter (Guru / Brihaspati)", title: "The Wise Guide", day: "Thursday", colors: "Yellow, purple",
+       text: "Ruled by Jupiter, the planet of wisdom and knowledge, you are a natural teacher and advisor. You are disciplined, honest and respected. You value learning, spirituality and doing the right thing.",
+       strengths: ["Wise and knowledgeable", "Disciplined and honest", "Respected by others", "Optimistic"],
+       growth: ["Being bossy or preachy", "Pride in being right", "Rigid principles"] },
+  4: { planet: "Rahu", title: "The Unconventional Rebel", day: "Saturday and Sunday", colors: "Blue, grey, electric shades",
+       text: "Ruled by Rahu, you see the world differently from everyone else. You question rules, think in original ways and are drawn to sudden changes. Life can bring unexpected ups and downs, but you are a hard worker who builds success your own way.",
+       strengths: ["Original and inventive", "Hard-working", "Practical problem-solver", "Loyal friend"],
+       growth: ["Sudden ups and downs", "Rebelling for its own sake", "Feeling misunderstood"] },
+  5: { planet: "Mercury (Budh)", title: "The Quick Mind", day: "Wednesday", colors: "Green, light grey",
+       text: "Ruled by Mercury, the planet of intelligence and communication, you are sharp, witty and fast-thinking. You love travel, business and variety. You make friends easily and adapt to any situation.",
+       strengths: ["Intelligent and witty", "Excellent communicator", "Good at business", "Adaptable"],
+       growth: ["Restlessness", "Nervous energy", "Risky or hasty decisions"] },
+  6: { planet: "Venus (Shukra)", title: "The Lover of Beauty", day: "Friday", colors: "White, light blue, pink",
+       text: "Ruled by Venus, the planet of love, beauty and comfort, you are charming and attractive. You enjoy art, music, fashion and a beautiful home. Family and relationships are at the centre of your life.",
+       strengths: ["Charming and attractive", "Artistic taste", "Loving and devoted", "Brings harmony"],
+       growth: ["Love of luxury and overspending", "Jealousy", "Pleasing others too much"] },
+  7: { planet: "Ketu", title: "The Mystic", day: "Monday", colors: "White, light green",
+       text: "Ruled by Ketu, the planet of spirituality and detachment, you are deep, philosophical and intuitive. You may feel different from the crowd and drawn to mysteries, research or the spiritual path. Your inner world is rich.",
+       strengths: ["Spiritual and intuitive", "Deep thinker", "Independent", "Original ideas"],
+       growth: ["Feeling lonely or detached", "Restlessness", "Difficulty with material matters"] },
+  8: { planet: "Saturn (Shani)", title: "The Patient Achiever", day: "Saturday", colors: "Dark blue, black, purple",
+       text: "Ruled by Saturn, the planet of karma, discipline and justice, your success comes through patience and hard work. Life may test you early, but you grow stronger with every challenge and often achieve lasting success later in life.",
+       strengths: ["Patient and disciplined", "Strong sense of justice", "Responsible", "Achieves lasting success"],
+       growth: ["Delays and obstacles", "Seeming serious or lonely", "Pessimism"] },
+  9: { planet: "Mars (Mangal)", title: "The Fearless Warrior", day: "Tuesday", colors: "Red, crimson, pink",
+       text: "Ruled by Mars, the planet of energy and courage, you are brave, active and determined. You fight for what you believe in and protect those you love. Your energy can move mountains when it has a clear direction.",
+       strengths: ["Brave and energetic", "Protective and loyal", "Determined", "Humanitarian"],
+       growth: ["Anger and quick temper", "Impulsiveness", "Conflict with others"] }
+};
+
+const INDIAN_SECTIONS = {
+  moolank: { name: "Moolank · Psychic Number", what: "From your day of birth. It shows your basic nature, how you see yourself and how you act in daily life." },
+  bhagyank: { name: "Bhagyank · Destiny Number", what: "From your full date of birth. It shows your fate, what life will bring you and the direction you are guided toward." },
+  namank: { name: "Namank · Name Number", what: "From the Chaldean values of your full name. It shows the energy your name gives you in the world." }
+};
+
+function chaldeanName(name) {
+  const parts = name.toUpperCase().replace(/[^A-Z\s]/g, "").split(/\s+/).filter(Boolean);
+  const steps = [];
+  let total = 0;
+  for (const word of parts) {
+    let sum = 0;
+    for (const ch of word) sum += CHALDEAN[ch];
+    total += sum;
+    steps.push(`${word}: ${word.split("").map(ch => `${ch}=${CHALDEAN[ch]}`).join(" + ")} = ${sum}`);
+  }
+  const value = reduce(total, false);
+  steps.push(`Total: ${total}${total !== value ? " → " + value : ""}`);
+  return { value, compound: total, steps };
+}
+
+function renderIndian(rawName, latinName, y, m, d) {
+  const dateDigits = `${String(d).padStart(2, "0")}${String(m).padStart(2, "0")}${y}`;
+  const bhagSum = digitSum(dateDigits);
+  const nums = {
+    moolank: { value: reduce(d, false), steps: [`Day of birth ${d}${d > 9 ? " → " + reduce(d, false) : ""}`] },
+    bhagyank: { value: reduce(bhagSum, false), steps: [`${dateDigits.split("").join(" + ")} = ${bhagSum}${bhagSum > 9 ? " → " + reduce(bhagSum, false) : ""}`] },
+    namank: chaldeanName(latinName)
+  };
+  const firstName = esc(rawName.split(/\s+/)[0]);
+  const mool = INDIAN[nums.moolank.value];
+
+  let html = `
+    <div class="greeting">
+      <h2>${firstName}, here are your Vedic numbers</h2>
+      <p>Your Moolank is ${nums.moolank.value}, ruled by ${mool.planet}: ${mool.title}.</p>
+    </div>
+    <div class="summary">
+      ${Object.keys(INDIAN_SECTIONS).map(k => `<a class="chip" href="#${k}"><div class="num">${nums[k].value}</div><div class="lbl">${INDIAN_SECTIONS[k].name.split(" ")[0]}</div></a>`).join("")}
+    </div>`;
+
+  for (const [key, s] of Object.entries(INDIAN_SECTIONS)) {
+    const n = nums[key];
+    const info = INDIAN[n.value];
+    html += `
+      <article class="card" id="${key}">
+        <div class="card-head">
+          <div class="big-num">${n.value}</div>
+          <div><div class="kind">${s.name}</div><h3>${info.title}</h3></div>
+        </div>
+        <p class="what">${s.what}</p>
+        <p><span class="planet">🪐 ${info.planet}</span><span class="planet">Lucky day: ${info.day}</span><span class="planet">Colours: ${info.colors}</span></p>
+        <p style="margin-top:10px">${info.text}</p>
+        <div class="traits">
+          <div class="good"><h4>Strengths</h4><ul>${info.strengths.map(t => `<li>${t}</li>`).join("")}</ul></div>
+          <div class="grow"><h4>Watch out for</h4><ul>${info.growth.map(t => `<li>${t}</li>`).join("")}</ul></div>
+        </div>
+        ${key === "namank" ? `<div class="harmony">${nameHarmony(nums)}</div>` : ""}
+        <details><summary>How this was calculated</summary>${n.steps.map(st => `<p>${esc(st)}</p>`).join("")}</details>
+      </article>`;
+  }
+  return html;
+}
+
+function nameHarmony(nums) {
+  const n = nums.namank.value, mo = nums.moolank.value, bh = nums.bhagyank.value;
+  if (n === mo && n === bh) return `✨ <strong>Perfect harmony.</strong> Your name number matches both your Moolank and Bhagyank. In Vedic numerology this is considered a very fortunate name.`;
+  if (n === mo || n === bh) return `✨ <strong>In harmony.</strong> Your name number ${n} matches your ${n === mo ? "Moolank" : "Bhagyank"}, so your name supports your natural energy.`;
+  return `Your name number ${n} is different from your Moolank (${mo}) and Bhagyank (${bh}). That's very common. Its energy adds a new quality to your personality. Some people in India change the spelling of their name slightly to bring these numbers closer together.`;
+}
+
 /* ---------- UI ---------- */
 const form = document.getElementById("form");
 const errorEl = document.getElementById("error");
@@ -313,6 +446,13 @@ form.addEventListener("submit", (e) => {
 
   const [y, m, d] = dob.split("-").map(Number);
   if (y < 1000 || y > new Date().getFullYear()) return showError("Please enter a valid birth year.");
+
+  if (document.getElementById("system").value === "indian") {
+    resultsEl.innerHTML = renderIndian(rawName, latinName, y, m, d);
+    resultsEl.style.display = "block";
+    resultsEl.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
 
   const thisYear = new Date().getFullYear();
   const nums = {
